@@ -1,0 +1,134 @@
+# ============================================================
+# Keil MDK / uVision
+# ============================================================
+Objects/
+Listings/
+Debug/
+Release/
+RTE/_*/
+*.uvguix.*
+*.uvoptx.bak
+*.uvprojx.bak
+*.uvproj.bak
+*.build_log.htm
+*.axf
+*.elf
+*.hex
+*.ihex
+*.o
+*.obj
+*.d
+*.crf
+*.dep
+*.iex
+*.map
+*.lst
+
+# ============================================================
+# IAR Embedded Workbench
+# ============================================================
+[Dd]ebug_m7_*/
+[Rr]elease_m7_*/
+Obj/
+List/
+BrowseInfo/
+Exe/
+settings/
+Backup*/
+*.pbi
+*.pbd
+*.pbw
+*.dnx
+*.wsdt
+*.dbgdt
+*.sim
+*.out
+*.map
+*.lst
+*.o
+*.obj
+*.dep
+.ninja_deps
+.ninja_log
+.*_build_cache
+
+# ============================================================
+# 编译输出文件（host 的 ncnn 权重除外）
+# ============================================================
+*.bin
+!**/models/**/*.bin
+
+# ============================================================
+# 外部依赖：逐飞 CYT4BB7 开源库不随仓库分发
+# 恢复方式见 docs/DEPENDENCIES.md 与 firmware/libraries/README.md
+# ============================================================
+firmware/libraries/*
+!firmware/libraries/README.md
+
+# ============================================================
+# CAD / 原理图 / 机械结构源文件
+# 体积大且为二进制格式；由队伍在上述 Release 资产中提供压缩包
+# ============================================================
+*.epro
+*.epro2
+*.EPRO2
+*.SLDPRT
+*.sldprt
+*.SLDASM
+*.sldasm
+*.step
+*.stp
+*.STEP
+*.STP
+*.f3d
+*.F3D
+
+# ============================================================
+# ROS 2 / CMake / Python 构建缓存
+# ============================================================
+build/
+install/
+log/
+devel/
+cmake-build-*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
+node_modules/
+
+# ============================================================
+# 编辑器 / 系统 / 临时文件
+# ============================================================
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.bak
+
+# ============================================================
+# 发布物与压缩包（应放在 GitHub Releases，不提交到源码仓库）
+# ============================================================
+*.exe
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.mp4
+*.avi
+*.mov
+*.mkv

@@ -1,0 +1,24 @@
+[Unit]
+Description=Track robot camera and UART control
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=orangepi
+SupplementaryGroups=video dialout
+WorkingDirectory=/home/orangepi/code/robot_ws
+ExecStart=/bin/bash -lc "source /opt/ros/jazzy/setup.bash && source /home/orangepi/code/robot_ws/install/setup.bash && exec ros2 launch track_robot track.launch.py enable_capture_cv:=true enable_serial:=true serial_device:=/dev/ttyS0"
+# 任何退出（包括相机彻底不回来时 capture_cv 主动 _Exit）都重启，不让服务“假活”
+Restart=always
+RestartSec=2
+StartLimitBurst=0
+KillSignal=SIGINT
+TimeoutStopSec=10
+# 可选：进程每帧 / 每 100ms 向 /run/systemd/notify 发 WATCHDOG=1；当前未启用（WatchdogSec=0）
+WatchdogSec=0
+NotifyAccess=none
+
+[Install]
+WantedBy=multi-user.target
